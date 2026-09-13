@@ -13,7 +13,7 @@ export const metadata = {
 
 # Privacy Policy
 
-**Last updated: August 2026**
+**Last updated: September 2026**
 
 At Roundedapps, privacy isn't a feature — it's the foundation. This policy explains, plainly, what Accessbox does and doesn't do with your information.
 
@@ -39,21 +39,23 @@ Your passwords, passkeys, and verification codes are stored in the Apple Keychai
 
 ## Anonymous Usage Analytics
 
-To understand which features are used and to make Accessbox better, we collect **anonymous product-interaction analytics** through TelemetryDeck. These are simple event counts — for example, that a card was created or that onboarding finished — with no personal information and no content from your vault.
+To understand which features are used and to make Accessbox better, we collect **anonymous product-interaction analytics** through TelemetryDeck. These are simple event counts — for example, that a card was created, that a backup was restored, that family sharing was set up, or that onboarding finished — with no personal information and no content from your vault.
+
+We also collect **basic diagnostic information** when something goes wrong — for example, the stage at which a backup restore failed and the system error code it returned. These contain no file paths, no vault contents, and nothing you typed.
 
 This data:
 
-- is **not linked to your identity** — there is no account, and the identifier is anonymized
+- is **not linked to your identity** — there is no account, and the device identifier is anonymized on your device (hashed before it is ever sent) so we never receive the identifier itself
 - is **not used for tracking**, advertising, or profiling
-- is used only to evaluate feature usage and plan improvements
+- is used only to evaluate feature usage, fix problems, and plan improvements
 
 ## Data That Leaves Your Device to Power Features
 
 A few features work by making privacy-preserving requests to service providers. In every case, your passwords and secrets stay on your device:
 
 - **Breach checks (Have I Been Pwned).** To warn you about compromised passwords, Accessbox sends only a short, anonymized fragment of a password's hash (a technique called k-anonymity). Your actual password is never sent and cannot be reconstructed from the fragment.
-- **Website lookup.** If you leave the website field blank when adding a card, Accessbox sends only the card's name to Anthropic's Claude API to find the correct sign-in website. Nothing else from the card is sent, the name isn't retained beyond processing the request, and it isn't linked to your identity. You can turn this off in Settings — Accesscard names then never leave your device.
-- **Card icons and colors.** To fetch a site's logo, Accessbox contacts the site directly, or — if the site has none — falls back to one of our icon providers, DuckDuckGo or logo.dev. Only the site's domain is used, nothing else, and it isn't retained or tied to you. You can disable this fallback in Settings and keep icon requests limited to the site itself.
+- **Website lookup.** If you leave the website field blank when adding a card, Accessbox sends only the card's name — through our own service, hosted on Cloudflare — to Anthropic's Claude API, to work out the correct sign-in website. Nothing else from the card is sent, no identifier travels with it, and it is never linked to you. Our service does not store the name or write it to a log. Anthropic may retain it for a limited period under their own API policies, for abuse monitoring. You can turn this off in Settings — Accesscard names then never leave your device.
+- **Card icons and colors.** To fetch a site's logo, Accessbox contacts the site directly, or — if the site has none — falls back to one of our icon providers: logo.dev or DuckDuckGo automatically, and Clearbit as well when you browse icons yourself. Only the site's domain is used, nothing else, and it isn't retained or tied to you. You can disable the automatic fallback in Settings and keep icon requests limited to the site itself.
 - **App configuration.** Accessbox occasionally requests configuration, such as which features are available, from our server. These requests contain no personal information.
 
 We use these providers only to deliver the features above. None of them receive your name or vault contents, none are advertisers or data brokers, and none of this data is used for tracking.
