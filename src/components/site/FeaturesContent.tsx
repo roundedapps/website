@@ -313,7 +313,7 @@ function BreachDetectionSection() {
           <p className="mt-6 text-lg text-muted-foreground/70">
             The check is privacy-preserving: your password never leaves your device. Only a short, one-way fragment is ever compared against the breach database.{" "}
             <Link
-              href="/learn/pwned-passwords"
+              href="/accessbox/learn/pwned-passwords"
               className="underline underline-offset-4 transition-colors hover:text-foreground"
             >
               How it works →

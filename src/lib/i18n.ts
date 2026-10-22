@@ -5,8 +5,8 @@
  * web copy stay in step. URL slugs are lowercase; `htmlLang` carries the
  * properly-cased BCP 47 tag used for hreflang.
  *
- * English is served from the unprefixed path (`/learn/x`) and stays canonical;
- * other locales live under `/<locale>/learn/x`. The site is a static export
+ * English is served from the unprefixed path (`/accessbox/learn/x`) and stays canonical;
+ * other locales live under `/<locale>/accessbox/learn/x`. The site is a static export
  * (`output: 'export'`), so there is no middleware and no runtime locale
  * negotiation — every localized path is emitted at build time.
  */

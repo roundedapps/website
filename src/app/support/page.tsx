@@ -71,7 +71,7 @@ export default function SupportPage() {
               <ul className="mt-4 space-y-2">
                 <li>
                   <Link
-                    href="/learn/import-passwords"
+                    href="/accessbox/learn/import-passwords"
                     className="text-sm font-medium text-primary hover:underline"
                   >
                     Import your passwords →
@@ -79,7 +79,7 @@ export default function SupportPage() {
                 </li>
                 <li>
                   <Link
-                    href="/learn/pwned-passwords"
+                    href="/accessbox/learn/pwned-passwords"
                     className="text-sm font-medium text-primary hover:underline"
                   >
                     What is a breached password? →
@@ -87,7 +87,23 @@ export default function SupportPage() {
                 </li>
                 <li>
                   <Link
-                    href="/learn/family-sharing"
+                    href="/accessbox/learn/password-strength"
+                    className="text-sm font-medium text-primary hover:underline"
+                  >
+                    Why a password is easy to guess →
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/accessbox/learn/password-bits"
+                    className="text-sm font-medium text-primary hover:underline"
+                  >
+                    What the bit count means →
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/accessbox/learn/family-sharing"
                     className="text-sm font-medium text-primary hover:underline"
                   >
                     How family sharing works →

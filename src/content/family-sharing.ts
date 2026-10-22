@@ -14,7 +14,7 @@ export type LearnArticleCopy = {
   contactLink: string;
 };
 
-export const familySharingPath = "/learn/family-sharing";
+export const familySharingPath = "/accessbox/learn/family-sharing";
 
 export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
   en: {
