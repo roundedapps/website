@@ -99,7 +99,7 @@ function FeaturesHero() {
         </p>
 
         <p className="mt-8 text-xl sm:text-2xl text-muted-foreground/70 leading-relaxed max-w-2xl">
-          The password manager built for iPhone, iPad, and Mac. Passwords, passkeys, two&#8209;factor codes, breach protection, and family sharing — all encrypted on your device, all native to Apple.
+          The password manager built for iPhone, iPad, and Mac. Passwords, passkeys, two&#8209;factor codes, breach protection, and family sharing — your secrets encrypted on your device, all native to Apple.
         </p>
 
         <div className="mt-10">
@@ -250,7 +250,7 @@ function PlatformsSection() {
           </p>
 
           <p className="mt-6 text-base text-muted-foreground/60">
-            iCloud keeps everything in sync, encrypted end-to-end.
+            iCloud keeps your vault in sync, with your passwords, passkeys, and codes encrypted end-to-end.
           </p>
 
           <TechnicalDetails>
@@ -580,9 +580,9 @@ function SecuritySection() {
           </h2>
 
           <p className="mt-8 text-xl text-muted-foreground leading-relaxed">
-            Everything is encrypted on your device before it goes anywhere. We
-            never see your passwords, and we couldn&apos;t read them even if we
-            tried.
+            Your passwords, passkeys, and codes are encrypted on your device
+            before they go anywhere. We never see them, and we couldn&apos;t
+            read them even if we tried.
           </p>
         </motion.div>
 
@@ -591,7 +591,7 @@ function SecuritySection() {
             {
               icon: Lock,
               title: "On-device encryption",
-              desc: "Your passwords and sensitive data are encrypted right on your device, before syncing anywhere. iCloud only ever sees ciphertext.",
+              desc: "Passwords, passkeys, codes, usernames, website addresses, and notes are encrypted on your device before they sync — iCloud only sees ciphertext. Card names, icons, and status flags sync as ordinary iCloud data, so your vault can sort and search them.",
             },
             {
               icon: Fingerprint,
