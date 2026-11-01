@@ -1,26 +1,9 @@
-import { Metadata } from "next";
-import { LearnArticle } from "@/components/site/LearnArticle";
-import { familySharingCopy, familySharingPath } from "@/content/family-sharing";
-import { languageAlternates } from "@/lib/i18n";
-import { siteConfig } from "@/lib/site";
+import type { Metadata } from "next";
+import { MovedPage } from "@/components/site/MovedPage";
 
-const copy = familySharingCopy.en;
+// Old address, kept so links already shipped in the app keep working.
+export const metadata: Metadata = { robots: { index: false } };
 
-export const metadata: Metadata = {
-  title: copy.metaTitle,
-  description: copy.metaDescription,
-  alternates: {
-    canonical: familySharingPath,
-    languages: languageAlternates(familySharingPath),
-  },
-  openGraph: {
-    title: copy.metaTitle,
-    description: copy.metaDescription,
-    siteName: siteConfig.name,
-    locale: "en_US",
-  },
-};
-
-export default function FamilySharingPage() {
-  return <LearnArticle copy={copy} />;
+export default function Moved() {
+  return <MovedPage to="/accessbox/learn/family-sharing/" />;
 }

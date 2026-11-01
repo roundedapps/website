@@ -1,15 +1,8 @@
-import { Metadata } from "next";
-import { LearnArticle } from "@/components/site/LearnArticle";
-import { familySharingCopy, familySharingPath } from "@/content/family-sharing";
-import {
-  languageAlternates,
-  localeOgTag,
-  localizedPath,
-  prefixedLocales,
-  type Locale,
-} from "@/lib/i18n";
-import { siteConfig } from "@/lib/site";
+import type { Metadata } from "next";
+import { MovedPage } from "@/components/site/MovedPage";
+import { prefixedLocales, type Locale } from "@/lib/i18n";
 
+// Old address, kept so links already shipped in the app keep working.
 type Params = { locale: Locale };
 
 export function generateStaticParams(): Params[] {
@@ -18,35 +11,13 @@ export function generateStaticParams(): Params[] {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<Params>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const copy = familySharingCopy[locale];
+export const metadata: Metadata = { robots: { index: false } };
 
-  return {
-    title: copy.metaTitle,
-    description: copy.metaDescription,
-    alternates: {
-      canonical: localizedPath(locale, familySharingPath),
-      languages: languageAlternates(familySharingPath),
-    },
-    openGraph: {
-      title: copy.metaTitle,
-      description: copy.metaDescription,
-      siteName: siteConfig.name,
-      locale: localeOgTag[locale],
-    },
-  };
-}
-
-export default async function LocalizedFamilySharingPage({
+export default async function Moved({
   params,
 }: {
   params: Promise<Params>;
 }) {
   const { locale } = await params;
-  return <LearnArticle copy={familySharingCopy[locale]} />;
+  return <MovedPage to={`/${locale}/accessbox/learn/family-sharing/`} />;
 }

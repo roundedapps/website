@@ -14,13 +14,13 @@ export type LearnArticleCopy = {
   contactLink: string;
 };
 
-export const familySharingPath = "/learn/family-sharing";
+export const familySharingPath = "/accessbox/learn/family-sharing";
 
 export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
   en: {
     metaTitle: "How family sharing works — Accessbox",
     metaDescription:
-      "Accessbox family sharing is set up in person, on purpose. Learn how the in-person key exchange works, what the 6-digit code is for, and why iCloud never sees your passwords.",
+      "Accessbox family sharing is set up in person, on purpose. Learn how the in-person key exchange works, why the organizer scans a code, and why iCloud never sees your passwords.",
     eyebrow: "Family Sharing",
     title: "Set up in person, on purpose.",
     intro:
@@ -38,9 +38,9 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
           "Each member opens Accessbox on their own device and joins. Devices find each other directly over Bluetooth and Wi-Fi, without going through the internet.",
       },
       {
-        title: "You check that the codes match",
+        title: "The organizer scans a code",
         detail:
-          "Both screens show the same 6-digit number. Read it aloud. If the two devices show the same code, the connection is genuine and the organizer approves the member. If they don’t match, stop.",
+          "The member’s screen shows a QR code. The organizer taps Scan to Allow and points their camera at it — the scan is what lets the member in. If scanning isn’t possible, the member can show a 6-digit code for the organizer to type instead.",
       },
     ],
     sections: [
@@ -50,9 +50,9 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
           "Most password managers add family members by email invitation. That’s convenient, and it’s also the weak point: an invitation is just a message, and messages can be intercepted, forwarded, or sent to an address someone else controls. Accessbox removes that path entirely. The key that unlocks your family’s shared passwords is handed from one device to another while both are in the same room. The practical effect is a rule that’s easy to remember and hard to get wrong — you can only share passwords with people you can physically stand next to.",
       },
       {
-        question: "What is the 6-digit code?",
+        question: "Why scan a code?",
         answer:
-          "When two devices meet, they perform a key agreement — each one keeps a private half and exchanges a public half, and both independently arrive at the same shared secret without that secret ever crossing the air. The 6-digit code is derived from that shared secret. Because each device computes the code from its own copy, two matching codes prove that both devices arrived at the same secret and nothing sat in the middle rewriting the exchange. Reading the number out loud is the part a remote attacker cannot fake.",
+          "When two devices meet, they perform a key agreement — each keeps a private half and exchanges a public half, and both arrive at the same shared secret without it ever crossing the air. The QR code adds a second secret that never goes over the air at all: it only travels through the organizer’s camera. The family key is sealed with both, so only the device whose screen was scanned can open it, and only a device that scanned it can send it. Something relaying the exchange from radio range never sees the code, so it can’t join, and it can’t pose as the organizer either. The 6-digit fallback is protected too — each device locks in its half before seeing the other’s, so the codes can’t be made to match — but only the organizer checks it, which is why scanning is the default.",
       },
       {
         question: "What does iCloud actually see?",
@@ -62,7 +62,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "Who decides who gets in?",
         answer:
-          "The organizer approves every member individually, and sees the 6-digit code for each one before approving. Nobody joins silently. Members who join later do the same in-person step. Nothing that arrives over the internet — a link, a message, a shared iCloud record — can substitute for it, because none of those carry the key.",
+          "The organizer approves every member individually, by scanning the code on that member’s screen (or typing it) before anything is sent. Nobody joins silently. Members who join later do the same in-person step. Nothing that arrives over the internet — a link, a message, a shared iCloud record — can substitute for it, because none of those carry the key.",
       },
       {
         question: "Which devices can do this?",
@@ -86,7 +86,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
   es: {
     metaTitle: "Cómo funciona Compartir Familiar — Accessbox",
     metaDescription:
-      "Compartir Familiar en Accessbox se configura en persona, a propósito. Descubre cómo funciona el intercambio de claves presencial, para qué sirve el código de 6 dígitos y por qué iCloud nunca ve tus contraseñas.",
+      "Compartir Familiar en Accessbox se configura en persona, a propósito. Descubre cómo funciona el intercambio de claves en persona, por qué el organizador escanea un código y por qué iCloud nunca ve tus contraseñas.",
     eyebrow: "Compartir Familiar",
     title: "Configuración en persona, a propósito.",
     intro:
@@ -104,9 +104,9 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
           "Cada miembro abre Accessbox en su propio dispositivo y se une. Los dispositivos se encuentran directamente por Bluetooth y Wi-Fi, sin pasar por internet.",
       },
       {
-        title: "Compruebas que los códigos coinciden",
+        title: "El organizador escanea un código",
         detail:
-          "Ambas pantallas muestran el mismo número de 6 dígitos. Léelo en voz alta. Si los dos dispositivos muestran el mismo código, la conexión es auténtica y el organizador aprueba al miembro. Si no coinciden, detente.",
+          "La pantalla del miembro muestra un código QR. El organizador toca Escanear para permitir y apunta la cámara hacia él: ese escaneo es lo que deja entrar al miembro. Si no se puede escanear, el miembro puede mostrar un código de 6 dígitos para que el organizador lo escriba.",
       },
     ],
     sections: [
@@ -116,9 +116,9 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
           "La mayoría de los gestores de contraseñas añaden miembros de la familia mediante una invitación por correo electrónico. Es cómodo, y también es el punto débil: una invitación no es más que un mensaje, y los mensajes se pueden interceptar, reenviar o enviar a una dirección que controla otra persona. Accessbox elimina esa vía por completo. La clave que abre las contraseñas compartidas de tu familia pasa de un dispositivo a otro mientras ambos están en la misma habitación. El efecto práctico es una regla fácil de recordar y difícil de equivocar: solo puedes compartir contraseñas con personas junto a las que puedes estar físicamente.",
       },
       {
-        question: "¿Qué es el código de 6 dígitos?",
+        question: "¿Por qué escanear un código?",
         answer:
-          "Cuando dos dispositivos se encuentran, realizan un acuerdo de claves: cada uno guarda una mitad privada e intercambia una mitad pública, y ambos llegan por separado al mismo secreto compartido sin que ese secreto viaje nunca por el aire. El código de 6 dígitos se deriva de ese secreto compartido. Como cada dispositivo calcula el código a partir de su propia copia, dos códigos idénticos demuestran que ambos llegaron al mismo secreto y que nada se interpuso reescribiendo el intercambio. Leer el número en voz alta es la parte que un atacante remoto no puede falsificar.",
+          "Cuando dos dispositivos se encuentran, realizan un acuerdo de claves: cada uno guarda una mitad privada e intercambia una mitad pública, y ambos llegan al mismo secreto compartido sin que este viaje nunca por el aire. El código QR añade un segundo secreto que no viaja por el aire en absoluto: solo pasa por la cámara del organizador. La clave familiar se sella con los dos, así que solo el dispositivo cuya pantalla se escaneó puede abrirla, y solo un dispositivo que la escaneó puede enviarla. Algo que retransmita el intercambio desde el alcance de radio nunca ve el código, así que no puede unirse ni hacerse pasar por el organizador. El código de 6 dígitos de respaldo también está protegido —cada dispositivo fija su mitad antes de ver la del otro, así que no se puede forzar que los códigos coincidan—, pero solo lo comprueba el organizador; por eso escanear es la opción predeterminada.",
       },
       {
         question: "¿Qué ve realmente iCloud?",
@@ -128,7 +128,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "¿Quién decide quién entra?",
         answer:
-          "El organizador aprueba a cada miembro de forma individual y ve el código de 6 dígitos de cada uno antes de aprobarlo. Nadie se une en silencio. Los miembros que se incorporan más tarde pasan por el mismo paso presencial. Nada que llegue por internet —un enlace, un mensaje, un registro compartido de iCloud— puede sustituirlo, porque ninguno de ellos transporta la clave.",
+          "El organizador aprueba a cada miembro individualmente, escaneando el código de su pantalla (o escribiéndolo) antes de enviar nada. Nadie se une en silencio. Los miembros que se unan después hacen el mismo paso en persona. Nada que llegue por internet —un enlace, un mensaje, un registro compartido de iCloud— puede sustituirlo, porque nada de eso lleva la clave.",
       },
       {
         question: "¿Qué dispositivos pueden hacerlo?",
@@ -152,7 +152,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
   "pt-br": {
     metaTitle: "Como funciona o Compartilhamento Familiar — Accessbox",
     metaDescription:
-      "O Compartilhamento Familiar do Accessbox é configurado presencialmente, de propósito. Entenda como funciona a troca de chaves presencial, para que serve o código de 6 dígitos e por que o iCloud nunca vê suas senhas.",
+      "O Compartilhamento Familiar do Accessbox é configurado presencialmente, de propósito. Saiba como funciona a troca de chaves presencial, por que a pessoa organizadora escaneia um código e por que o iCloud nunca vê suas senhas.",
     eyebrow: "Compartilhamento Familiar",
     title: "Configuração presencial, de propósito.",
     intro:
@@ -170,9 +170,9 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
           "Cada membro abre o Accessbox no próprio dispositivo e entra. Os dispositivos se encontram diretamente por Bluetooth e Wi-Fi, sem passar pela internet.",
       },
       {
-        title: "Vocês conferem se os códigos são iguais",
+        title: "A pessoa organizadora escaneia um código",
         detail:
-          "As duas telas mostram o mesmo número de 6 dígitos. Leia em voz alta. Se os dois dispositivos mostrarem o mesmo código, a conexão é legítima e a pessoa organizadora aprova o membro. Se não coincidirem, pare.",
+          "A tela do membro mostra um código QR. A pessoa organizadora toca em Escanear para permitir e aponta a câmera para ele — é esse escaneamento que deixa o membro entrar. Se não for possível escanear, o membro pode mostrar um código de 6 dígitos para a pessoa organizadora digitar.",
       },
     ],
     sections: [
@@ -182,9 +182,9 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
           "A maioria dos gerenciadores de senhas adiciona membros da família por convite de e-mail. É prático — e também é o ponto fraco: um convite é apenas uma mensagem, e mensagens podem ser interceptadas, encaminhadas ou enviadas para um endereço controlado por outra pessoa. O Accessbox elimina esse caminho por completo. A chave que abre as senhas compartilhadas da sua família passa de um dispositivo para outro enquanto os dois estão na mesma sala. O efeito prático é uma regra fácil de lembrar e difícil de errar: você só pode compartilhar senhas com pessoas ao lado de quem consegue estar fisicamente.",
       },
       {
-        question: "O que é o código de 6 dígitos?",
+        question: "Por que escanear um código?",
         answer:
-          "Quando dois dispositivos se encontram, eles realizam um acordo de chaves: cada um guarda uma metade privada e troca uma metade pública, e ambos chegam separadamente ao mesmo segredo compartilhado sem que esse segredo jamais trafegue pelo ar. O código de 6 dígitos é derivado desse segredo compartilhado. Como cada dispositivo calcula o código a partir da própria cópia, dois códigos iguais provam que ambos chegaram ao mesmo segredo e que nada se colocou no meio reescrevendo a troca. Ler o número em voz alta é a parte que um invasor remoto não consegue falsificar.",
+          "Quando dois dispositivos se encontram, eles fazem um acordo de chaves: cada um guarda uma metade privada e troca uma metade pública, e ambos chegam ao mesmo segredo compartilhado sem que ele jamais passe pelo ar. O código QR acrescenta um segundo segredo que nunca passa pelo ar: ele só viaja pela câmera da pessoa organizadora. A chave da família é selada com os dois, então só o dispositivo cuja tela foi escaneada consegue abri-la, e só um dispositivo que a escaneou consegue enviá-la. Algo que retransmita a troca dentro do alcance do rádio nunca vê o código, então não consegue entrar nem se passar pela pessoa organizadora. O código de 6 dígitos alternativo também é protegido — cada dispositivo fixa sua metade antes de ver a do outro, então os códigos não podem ser forçados a coincidir —, mas só a pessoa organizadora o confere, e por isso escanear é o padrão.",
       },
       {
         question: "O que o iCloud realmente vê?",
@@ -194,7 +194,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "Quem decide quem entra?",
         answer:
-          "A pessoa organizadora aprova cada membro individualmente e vê o código de 6 dígitos de cada um antes de aprovar. Ninguém entra silenciosamente. Quem entra depois passa pela mesma etapa presencial. Nada que chegue pela internet — um link, uma mensagem, um registro compartilhado do iCloud — pode substituí-la, porque nenhum deles carrega a chave.",
+          "A pessoa organizadora aprova cada membro individualmente, escaneando o código na tela dele (ou digitando-o) antes que qualquer coisa seja enviada. Ninguém entra em silêncio. Quem entrar depois passa pela mesma etapa presencial. Nada que chegue pela internet — um link, uma mensagem, um registro compartilhado do iCloud — pode substituí-la, porque nada disso carrega a chave.",
       },
       {
         question: "Quais dispositivos podem fazer isso?",
@@ -218,7 +218,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
   de: {
     metaTitle: "So funktioniert die Familienfreigabe — Accessbox",
     metaDescription:
-      "Die Familienfreigabe von Accessbox wird bewusst persönlich eingerichtet. Erfahren Sie, wie der persönliche Schlüsselaustausch funktioniert, wozu der 6-stellige Code dient und warum iCloud Ihre Passwörter nie sieht.",
+      "Die Familienfreigabe von Accessbox wird bewusst persönlich eingerichtet. Erfahren Sie, wie der persönliche Schlüsselaustausch funktioniert, warum der Organisator einen Code scannt und warum iCloud Ihre Passwörter nie sieht.",
     eyebrow: "Familienfreigabe",
     title: "Persönlich eingerichtet — mit Absicht.",
     intro:
@@ -236,9 +236,9 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
           "Jedes Mitglied öffnet Accessbox auf dem eigenen Gerät und tritt bei. Die Geräte finden einander direkt über Bluetooth und WLAN, ohne den Umweg über das Internet.",
       },
       {
-        title: "Sie prüfen, ob die Codes übereinstimmen",
+        title: "Der Organisator scannt einen Code",
         detail:
-          "Beide Bildschirme zeigen dieselbe 6-stellige Zahl. Lesen Sie sie laut vor. Zeigen beide Geräte denselben Code, ist die Verbindung echt und der Organisator bestätigt das Mitglied. Stimmen sie nicht überein, brechen Sie ab.",
+          "Auf dem Bildschirm des Mitglieds erscheint ein QR-Code. Der Organisator tippt auf „Zum Erlauben scannen“ und richtet die Kamera darauf – erst dieser Scan lässt das Mitglied hinein. Ist Scannen nicht möglich, kann das Mitglied einen 6-stelligen Code anzeigen, den der Organisator eintippt.",
       },
     ],
     sections: [
@@ -248,9 +248,9 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
           "Die meisten Passwortmanager fügen Familienmitglieder per E-Mail-Einladung hinzu. Das ist bequem — und zugleich die Schwachstelle: Eine Einladung ist nur eine Nachricht, und Nachrichten lassen sich abfangen, weiterleiten oder an eine Adresse schicken, die jemand anderes kontrolliert. Accessbox schließt diesen Weg vollständig. Der Schlüssel zu den geteilten Passwörtern Ihrer Familie wird von einem Gerät an ein anderes übergeben, während beide im selben Raum sind. Praktisch ergibt das eine Regel, die leicht zu merken und schwer falsch zu machen ist: Sie können Passwörter nur mit Menschen teilen, neben denen Sie physisch stehen können.",
       },
       {
-        question: "Was ist der 6-stellige Code?",
+        question: "Warum einen Code scannen?",
         answer:
-          "Wenn zwei Geräte aufeinandertreffen, führen sie einen Schlüsselaustausch durch: Jedes behält eine private Hälfte und übermittelt eine öffentliche, und beide gelangen unabhängig voneinander zum selben gemeinsamen Geheimnis, ohne dass dieses Geheimnis jemals durch die Luft geht. Der 6-stellige Code wird aus diesem gemeinsamen Geheimnis abgeleitet. Da jedes Gerät den Code aus seiner eigenen Kopie berechnet, beweisen zwei übereinstimmende Codes, dass beide Geräte beim selben Geheimnis angekommen sind und sich nichts dazwischengeschaltet hat. Das laute Vorlesen der Zahl ist der Teil, den ein entfernter Angreifer nicht fälschen kann.",
+          "Wenn zwei Geräte aufeinandertreffen, führen sie einen Schlüsselaustausch durch: Jedes behält eine private Hälfte und übermittelt eine öffentliche, und beide gelangen zum selben gemeinsamen Geheimnis, ohne dass dieses jemals durch die Luft geht. Der QR-Code fügt ein zweites Geheimnis hinzu, das überhaupt nicht durch die Luft geht: Es gelangt nur über die Kamera des Organisators. Der Familienschlüssel wird mit beiden versiegelt – nur das Gerät, dessen Bildschirm gescannt wurde, kann ihn öffnen, und nur ein Gerät, das gescannt hat, kann ihn senden. Etwas, das den Austausch in Funkreichweite weiterleitet, sieht den Code nie: Es kann weder beitreten noch sich als Organisator ausgeben. Auch der 6-stellige Ersatzcode ist geschützt – jedes Gerät legt seine Hälfte fest, bevor es die andere sieht, sodass sich die Codes nicht zur Übereinstimmung zwingen lassen –, aber nur der Organisator prüft ihn. Deshalb ist Scannen der Standard.",
       },
       {
         question: "Was sieht iCloud tatsächlich?",
@@ -260,7 +260,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "Wer entscheidet, wer beitreten darf?",
         answer:
-          "Der Organisator bestätigt jedes Mitglied einzeln und sieht vor der Bestätigung dessen 6-stelligen Code. Niemand tritt unbemerkt bei. Wer später dazukommt, durchläuft denselben persönlichen Schritt. Nichts, was über das Internet eintrifft — ein Link, eine Nachricht, ein geteilter iCloud-Datensatz — kann ihn ersetzen, denn nichts davon trägt den Schlüssel.",
+          "Der Organisator bestätigt jedes Mitglied einzeln, indem er den Code auf dessen Bildschirm scannt (oder eintippt), bevor irgendetwas gesendet wird. Niemand tritt unbemerkt bei. Wer später dazukommt, durchläuft denselben persönlichen Schritt. Nichts, was über das Internet eintrifft — ein Link, eine Nachricht, ein geteilter iCloud-Datensatz — kann ihn ersetzen, denn nichts davon trägt den Schlüssel.",
       },
       {
         question: "Welche Geräte können das?",
@@ -284,7 +284,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
   fr: {
     metaTitle: "Comment fonctionne le partage familial — Accessbox",
     metaDescription:
-      "Le partage familial d’Accessbox se configure en personne, délibérément. Découvrez comment fonctionne l’échange de clés en personne, à quoi sert le code à 6 chiffres et pourquoi iCloud ne voit jamais vos mots de passe.",
+      "Le partage familial d’Accessbox se configure en personne, délibérément. Découvrez comment fonctionne l’échange de clés en personne, pourquoi l’organisateur scanne un code et pourquoi iCloud ne voit jamais vos mots de passe.",
     eyebrow: "Partage familial",
     title: "Une configuration en personne, délibérément.",
     intro:
@@ -302,9 +302,9 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
           "Chaque membre ouvre Accessbox sur son propre appareil et rejoint la famille. Les appareils se trouvent directement via Bluetooth et Wi-Fi, sans passer par Internet.",
       },
       {
-        title: "Vous vérifiez que les codes correspondent",
+        title: "L’organisateur scanne un code",
         detail:
-          "Les deux écrans affichent le même nombre à 6 chiffres. Lisez-le à voix haute. Si les deux appareils affichent le même code, la connexion est authentique et l’organisateur approuve le membre. S’ils diffèrent, arrêtez-vous.",
+          "L’écran du membre affiche un code QR. L’organisateur touche Scanner pour autoriser et vise ce code avec l’appareil photo — c’est ce scan qui fait entrer le membre. Si le scan est impossible, le membre peut afficher un code à 6 chiffres que l’organisateur saisit à la place.",
       },
     ],
     sections: [
@@ -314,9 +314,9 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
           "La plupart des gestionnaires de mots de passe ajoutent les membres d’une famille par invitation e-mail. C’est pratique, et c’est aussi le point faible : une invitation n’est qu’un message, et les messages peuvent être interceptés, transférés ou envoyés à une adresse contrôlée par quelqu’un d’autre. Accessbox supprime entièrement cette voie. La clé qui ouvre les mots de passe partagés de votre famille passe d’un appareil à un autre pendant que les deux se trouvent dans la même pièce. En pratique, cela donne une règle facile à retenir et difficile à mal appliquer : vous ne pouvez partager des mots de passe qu’avec des personnes à côté desquelles vous pouvez physiquement vous tenir.",
       },
       {
-        question: "À quoi sert le code à 6 chiffres ?",
+        question: "Pourquoi scanner un code ?",
         answer:
-          "Lorsque deux appareils se rencontrent, ils effectuent un accord de clés : chacun conserve une moitié privée et échange une moitié publique, et tous deux aboutissent séparément au même secret partagé sans que ce secret ne circule jamais dans les airs. Le code à 6 chiffres est dérivé de ce secret partagé. Comme chaque appareil calcule le code à partir de sa propre copie, deux codes identiques prouvent que les deux appareils sont arrivés au même secret et que rien ne s’est interposé pour réécrire l’échange. Lire le nombre à voix haute est la partie qu’un attaquant distant ne peut pas falsifier.",
+          "Lorsque deux appareils se rencontrent, ils effectuent un accord de clés : chacun conserve une moitié privée et échange une moitié publique, et tous deux aboutissent au même secret partagé sans que celui-ci ne circule jamais dans les airs. Le code QR ajoute un second secret qui ne circule pas du tout dans les airs : il ne passe que par l’appareil photo de l’organisateur. La clé familiale est scellée avec les deux : seul l’appareil dont l’écran a été scanné peut l’ouvrir, et seul un appareil qui l’a scanné peut l’envoyer. Un intermédiaire qui relaie l’échange à portée radio ne voit jamais le code : il ne peut ni rejoindre la famille ni se faire passer pour l’organisateur. Le code à 6 chiffres de secours est lui aussi protégé — chaque appareil fige sa moitié avant de voir celle de l’autre, si bien que les codes ne peuvent pas être forcés à correspondre —, mais seul l’organisateur le vérifie ; c’est pourquoi le scan est l’option par défaut.",
       },
       {
         question: "Que voit réellement iCloud ?",
@@ -326,7 +326,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "Qui décide qui peut entrer ?",
         answer:
-          "L’organisateur approuve chaque membre individuellement et voit le code à 6 chiffres de chacun avant de l’approuver. Personne ne rejoint la famille en silence. Les membres qui arrivent plus tard suivent la même étape en personne. Rien de ce qui arrive par Internet — un lien, un message, un enregistrement iCloud partagé — ne peut s’y substituer, car aucun d’eux ne transporte la clé.",
+          "L’organisateur approuve chaque membre individuellement, en scannant le code affiché sur son écran (ou en le saisissant) avant tout envoi. Personne ne rejoint la famille en silence. Les membres qui arrivent plus tard suivent la même étape en personne. Rien de ce qui arrive par Internet — un lien, un message, un enregistrement iCloud partagé — ne peut s’y substituer, car aucun d’eux ne transporte la clé.",
       },
       {
         question: "Quels appareils peuvent le faire ?",
