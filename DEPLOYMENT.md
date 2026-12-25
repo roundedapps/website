@@ -2,44 +2,20 @@
 
 ## Hosting
 
-- **Provider**: Bluehost
-- **Domain**: roundedapps.com
+- **Provider**: Cloudflare (Worker named `website`, serving static assets)
+- **Domain**: roundedapps.com and www.roundedapps.com (DNS on Cloudflare)
+- **Email**: still hosted at Bluehost; its DNS records live in Cloudflare as DNS only
 
-## Build
+## How to publish
 
-The site uses Next.js static export. Run the build from the project root:
+Push to `main`. Cloudflare Workers Builds runs `npm run build` (Next.js static
+export into `out/`) and then `npx wrangler deploy`, using `wrangler.jsonc`.
+The new version is live about a minute after the push.
 
-```bash
-npm run build
-```
+Pushes to other branches get a preview address instead of going live.
 
-This generates the `out/` folder containing the static site.
+## Notes
 
-## Deploy via FTP (FileZilla)
-
-### FTP Credentials
-
-| Setting   | Value                                |
-|-----------|--------------------------------------|
-| Host      | ftp.roundedapps.com                  |
-| Username  | roundedappsftp@roundedapps.com       |
-| Port      | 21 (FTP & explicit FTPS)             |
-| Password  | Stored in Accessbox (FTP card)       |
-
-### Steps
-
-1. Open **FileZilla**
-2. Enter credentials in the Quickconnect bar at the top
-3. **Local side (left panel)**: Navigate **inside** the project's `out/` folder (double-click to enter it)
-4. **Remote side (right panel)**: Make sure you're at `/` (the root)
-5. Select all files/folders (Cmd+A) and upload (choose **Overwrite** when prompted)
-6. Wait for the transfer to complete
-7. Verify the site at [https://roundedapps.com](https://roundedapps.com)
-
-### Notes
-
-- Always run `npm run build` before deploying to ensure the `out/` folder is up to date
-- The password is stored in an Accessbox card for safekeeping
-- Upload the **contents** of `out/`, not the `out/` folder itself — go inside it first, then select all
-- The remote root is `/`, not `public_html` (Bluehost FTP user is scoped to the web root)
-- If things look stale, the "nuke and re-upload" approach works: delete everything on the remote, then upload fresh
+- `public/flags.json` must stay at https://roundedapps.com/flags.json unchanged:
+  Accessbox 1.0 to 1.2 still read it (retired in 1.3, see the Nov 1 security audit).
+- The Worker name in the Cloudflare dashboard must match `name` in `wrangler.jsonc`.
