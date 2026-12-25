@@ -29,7 +29,6 @@ import {
   VideoOff,
   Radio,
   Wallet,
-  Sparkles,
 } from "lucide-react";
 
 const ease = [0.25, 0.1, 0.25, 1];
@@ -428,17 +427,6 @@ function PasswordGenSection() {
             When you add a card, Accessbox asks how you&apos;ll enter the password: Maximum for AutoFill or copy and paste, Strong for typing on a keyboard, Standard for a TV remote. Set a default in Settings, or have it ask every time. Your existing passwords never change.
           </p>
 
-          <div className="mt-8 flex items-center gap-2 text-foreground">
-            <Sparkles className="h-5 w-5" strokeWidth={1.5} />
-            <span className="text-sm font-semibold uppercase tracking-widest">
-              Enhanced with Apple Intelligence
-            </span>
-          </div>
-
-          <p className="mt-3 text-xl text-muted-foreground leading-relaxed">
-            On devices with Apple Intelligence, Accessbox goes further: it uses Apple&apos;s on-device AI to shape your hint into natural, memorable language — turning a genuinely strong password into one you can actually recall. The model runs entirely on your device. Nothing is sent to a server.
-          </p>
-
           <ul className="mt-8 space-y-3 text-base text-muted-foreground">
             <li>Choose between memorable, stronger, or fully random passwords</li>
             <li>A hint is stored with every password, so you can always regenerate it</li>
@@ -451,7 +439,6 @@ function PasswordGenSection() {
             <p>Three strength levels with a guaranteed minimum: Standard (45 bits), Strong (64 bits), and Maximum (80 bits, the default).</p>
             <p>Tunable rules: min length, uppercase, lowercase, numbers, symbols, no repeating or sequential characters.</p>
             <p>Hint-based regeneration: a secure hint is stored alongside each password for deterministic re-generation.</p>
-            <p>Optional on-device phrase naturalization via Apple&apos;s Foundation Models (Apple Intelligence, iOS 26 / macOS 26). Falls back to the local word lists when unavailable — phrases are never sent off device.</p>
           </TechnicalDetails>
         </motion.div>
       </div>
