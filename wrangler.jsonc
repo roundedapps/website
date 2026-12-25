@@ -1,7 +1,7 @@
 // Cloudflare Worker that serves the static export of this site.
 // Cloudflare runs `npm run build` (Next.js writes the site to out/), then `npx wrangler deploy`.
 {
-  "name": "roundedapps-website",
+  "name": "website",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out",
