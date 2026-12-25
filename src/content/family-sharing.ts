@@ -52,7 +52,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "Why scan a code?",
         answer:
-          "When two devices meet, they perform a key agreement — each keeps a private half and exchanges a public half, and both arrive at the same shared secret without it ever crossing the air. The QR code adds a second secret that never goes over the air at all: it only travels through the organizer’s camera. The family key is sealed with both, so only the device whose screen was scanned can open it, and only a device that scanned it can send it. Something relaying the exchange from radio range never sees the code, so it can’t join, and it can’t pose as the organizer either. The 6-digit fallback is protected too — each device locks in its half before seeing the other’s, so the codes can’t be made to match — but only the organizer checks it, which is why scanning is the default.",
+          "When two devices meet, they run two key agreements together: a classic one, where each keeps a private half and exchanges a public half, and a post-quantum one, where one device locks a fresh secret to the other’s public key. Both arrive at the same shared secret without it ever crossing the air, and someone who recorded the exchange couldn’t open it later, even with a quantum computer. The QR code adds a second secret that never goes over the air at all: it only travels through the organizer’s camera. The family key is sealed with both, so only the device whose screen was scanned can open it, and only a device that scanned it can send it. Something relaying the exchange from radio range never sees the code, so it can’t join, and it can’t pose as the organizer either. The 6-digit fallback is protected too — each device locks in its half before seeing the other’s, so the codes can’t be made to match — but only the organizer checks it, which is why scanning is the default.",
       },
       {
         question: "What does iCloud actually see?",
@@ -67,7 +67,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "Which devices can do this?",
         answer:
-          "Setup runs on iPhone and iPad, since it depends on devices discovering each other directly. Once you’re part of a family, shared cards sync to your Mac like any other Accessbox card — it’s only the initial key exchange that needs to happen on a phone or tablet.",
+          "Setup runs on iPhone and iPad, since it depends on devices discovering each other directly. Once you’re part of a family, shared cards sync to your Mac like any other Accessbox card — it’s only the initial key exchange that needs to happen on a phone or tablet. Everyone pairing needs Accessbox 1.4 or later, so if devices don’t find each other, check that each one is up to date.",
       },
       {
         question: "What if someone leaves?",
@@ -118,7 +118,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "¿Por qué escanear un código?",
         answer:
-          "Cuando dos dispositivos se encuentran, realizan un acuerdo de claves: cada uno guarda una mitad privada e intercambia una mitad pública, y ambos llegan al mismo secreto compartido sin que este viaje nunca por el aire. El código QR añade un segundo secreto que no viaja por el aire en absoluto: solo pasa por la cámara del organizador. La clave familiar se sella con los dos, así que solo el dispositivo cuya pantalla se escaneó puede abrirla, y solo un dispositivo que la escaneó puede enviarla. Algo que retransmita el intercambio desde el alcance de radio nunca ve el código, así que no puede unirse ni hacerse pasar por el organizador. El código de 6 dígitos de respaldo también está protegido —cada dispositivo fija su mitad antes de ver la del otro, así que no se puede forzar que los códigos coincidan—, pero solo lo comprueba el organizador; por eso escanear es la opción predeterminada.",
+          "Cuando dos dispositivos se encuentran, realizan dos acuerdos de claves a la vez: uno clásico, en el que cada uno guarda una mitad privada e intercambia una mitad pública, y otro poscuántico, en el que un dispositivo sella un secreto nuevo con la clave pública del otro. Ambos llegan al mismo secreto compartido sin que este viaje nunca por el aire, y quien grabara el intercambio no podría abrirlo después, ni siquiera con un ordenador cuántico. El código QR añade un segundo secreto que no viaja por el aire en absoluto: solo pasa por la cámara del organizador. La clave familiar se sella con los dos, así que solo el dispositivo cuya pantalla se escaneó puede abrirla, y solo un dispositivo que la escaneó puede enviarla. Algo que retransmita el intercambio desde el alcance de radio nunca ve el código, así que no puede unirse ni hacerse pasar por el organizador. El código de 6 dígitos de respaldo también está protegido —cada dispositivo fija su mitad antes de ver la del otro, así que no se puede forzar que los códigos coincidan—, pero solo lo comprueba el organizador; por eso escanear es la opción predeterminada.",
       },
       {
         question: "¿Qué ve realmente iCloud?",
@@ -133,7 +133,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "¿Qué dispositivos pueden hacerlo?",
         answer:
-          "La configuración se realiza en iPhone y iPad, ya que depende de que los dispositivos se descubran entre sí directamente. Una vez que formas parte de una familia, las tarjetas compartidas se sincronizan con tu Mac como cualquier otra tarjeta de Accessbox: solo el intercambio inicial de claves tiene que hacerse en un teléfono o una tableta.",
+          "La configuración se realiza en iPhone y iPad, ya que depende de que los dispositivos se descubran entre sí directamente. Una vez que formas parte de una familia, las tarjetas compartidas se sincronizan con tu Mac como cualquier otra tarjeta de Accessbox: solo el intercambio inicial de claves tiene que hacerse en un teléfono o una tableta. Todos necesitan Accessbox 1.4 o posterior para emparejarse; si los dispositivos no se encuentran, comprueba que cada uno esté actualizado.",
       },
       {
         question: "¿Y si alguien se va?",
@@ -184,7 +184,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "Por que escanear um código?",
         answer:
-          "Quando dois dispositivos se encontram, eles fazem um acordo de chaves: cada um guarda uma metade privada e troca uma metade pública, e ambos chegam ao mesmo segredo compartilhado sem que ele jamais passe pelo ar. O código QR acrescenta um segundo segredo que nunca passa pelo ar: ele só viaja pela câmera da pessoa organizadora. A chave da família é selada com os dois, então só o dispositivo cuja tela foi escaneada consegue abri-la, e só um dispositivo que a escaneou consegue enviá-la. Algo que retransmita a troca dentro do alcance do rádio nunca vê o código, então não consegue entrar nem se passar pela pessoa organizadora. O código de 6 dígitos alternativo também é protegido — cada dispositivo fixa sua metade antes de ver a do outro, então os códigos não podem ser forçados a coincidir —, mas só a pessoa organizadora o confere, e por isso escanear é o padrão.",
+          "Quando dois dispositivos se encontram, eles fazem dois acordos de chaves ao mesmo tempo: um clássico, em que cada um guarda uma metade privada e troca uma metade pública, e um pós-quântico, em que um dispositivo sela um segredo novo com a chave pública do outro. Ambos chegam ao mesmo segredo compartilhado sem que ele jamais passe pelo ar, e quem gravasse a troca não conseguiria abri-la depois, nem mesmo com um computador quântico. O código QR acrescenta um segundo segredo que nunca passa pelo ar: ele só viaja pela câmera da pessoa organizadora. A chave da família é selada com os dois, então só o dispositivo cuja tela foi escaneada consegue abri-la, e só um dispositivo que a escaneou consegue enviá-la. Algo que retransmita a troca dentro do alcance do rádio nunca vê o código, então não consegue entrar nem se passar pela pessoa organizadora. O código de 6 dígitos alternativo também é protegido — cada dispositivo fixa sua metade antes de ver a do outro, então os códigos não podem ser forçados a coincidir —, mas só a pessoa organizadora o confere, e por isso escanear é o padrão.",
       },
       {
         question: "O que o iCloud realmente vê?",
@@ -199,7 +199,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "Quais dispositivos podem fazer isso?",
         answer:
-          "A configuração acontece no iPhone e no iPad, porque depende de os dispositivos se descobrirem diretamente. Depois que você faz parte de uma família, os cartões compartilhados sincronizam com o seu Mac como qualquer outro cartão do Accessbox — apenas a troca inicial de chaves precisa acontecer em um telefone ou tablet.",
+          "A configuração acontece no iPhone e no iPad, porque depende de os dispositivos se descobrirem diretamente. Depois que você faz parte de uma família, os cartões compartilhados sincronizam com o seu Mac como qualquer outro cartão do Accessbox — apenas a troca inicial de chaves precisa acontecer em um telefone ou tablet. Todos precisam do Accessbox 1.4 ou posterior para parear; se os dispositivos não se encontrarem, verifique se cada um está atualizado.",
       },
       {
         question: "E se alguém sair?",
@@ -250,7 +250,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "Warum einen Code scannen?",
         answer:
-          "Wenn zwei Geräte aufeinandertreffen, führen sie einen Schlüsselaustausch durch: Jedes behält eine private Hälfte und übermittelt eine öffentliche, und beide gelangen zum selben gemeinsamen Geheimnis, ohne dass dieses jemals durch die Luft geht. Der QR-Code fügt ein zweites Geheimnis hinzu, das überhaupt nicht durch die Luft geht: Es gelangt nur über die Kamera des Organisators. Der Familienschlüssel wird mit beiden versiegelt – nur das Gerät, dessen Bildschirm gescannt wurde, kann ihn öffnen, und nur ein Gerät, das gescannt hat, kann ihn senden. Etwas, das den Austausch in Funkreichweite weiterleitet, sieht den Code nie: Es kann weder beitreten noch sich als Organisator ausgeben. Auch der 6-stellige Ersatzcode ist geschützt – jedes Gerät legt seine Hälfte fest, bevor es die andere sieht, sodass sich die Codes nicht zur Übereinstimmung zwingen lassen –, aber nur der Organisator prüft ihn. Deshalb ist Scannen der Standard.",
+          "Wenn zwei Geräte aufeinandertreffen, führen sie zwei Schlüsselaustausche zugleich durch: einen klassischen, bei dem jedes eine private Hälfte behält und eine öffentliche übermittelt, und einen Post-Quanten-Austausch, bei dem ein Gerät ein neues Geheimnis mit dem öffentlichen Schlüssel des anderen versiegelt. Beide gelangen zum selben gemeinsamen Geheimnis, ohne dass dieses jemals durch die Luft geht, und wer den Austausch aufzeichnet, könnte ihn später nicht öffnen, auch nicht mit einem Quantencomputer. Der QR-Code fügt ein zweites Geheimnis hinzu, das überhaupt nicht durch die Luft geht: Es gelangt nur über die Kamera des Organisators. Der Familienschlüssel wird mit beiden versiegelt – nur das Gerät, dessen Bildschirm gescannt wurde, kann ihn öffnen, und nur ein Gerät, das gescannt hat, kann ihn senden. Etwas, das den Austausch in Funkreichweite weiterleitet, sieht den Code nie: Es kann weder beitreten noch sich als Organisator ausgeben. Auch der 6-stellige Ersatzcode ist geschützt – jedes Gerät legt seine Hälfte fest, bevor es die andere sieht, sodass sich die Codes nicht zur Übereinstimmung zwingen lassen –, aber nur der Organisator prüft ihn. Deshalb ist Scannen der Standard.",
       },
       {
         question: "Was sieht iCloud tatsächlich?",
@@ -265,7 +265,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "Welche Geräte können das?",
         answer:
-          "Die Einrichtung läuft auf iPhone und iPad, weil sie darauf beruht, dass sich die Geräte direkt finden. Sobald Sie Teil einer Familie sind, werden geteilte Karten wie jede andere Accessbox-Karte mit Ihrem Mac synchronisiert — nur der erste Schlüsselaustausch muss auf einem Telefon oder Tablet stattfinden.",
+          "Die Einrichtung läuft auf iPhone und iPad, weil sie darauf beruht, dass sich die Geräte direkt finden. Sobald Sie Teil einer Familie sind, werden geteilte Karten wie jede andere Accessbox-Karte mit Ihrem Mac synchronisiert — nur der erste Schlüsselaustausch muss auf einem Telefon oder Tablet stattfinden. Zum Koppeln brauchen alle Accessbox 1.4 oder neuer; finden sich die Geräte nicht, prüfen Sie, ob jedes auf dem neuesten Stand ist.",
       },
       {
         question: "Was, wenn jemand die Familie verlässt?",
@@ -316,7 +316,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "Pourquoi scanner un code ?",
         answer:
-          "Lorsque deux appareils se rencontrent, ils effectuent un accord de clés : chacun conserve une moitié privée et échange une moitié publique, et tous deux aboutissent au même secret partagé sans que celui-ci ne circule jamais dans les airs. Le code QR ajoute un second secret qui ne circule pas du tout dans les airs : il ne passe que par l’appareil photo de l’organisateur. La clé familiale est scellée avec les deux : seul l’appareil dont l’écran a été scanné peut l’ouvrir, et seul un appareil qui l’a scanné peut l’envoyer. Un intermédiaire qui relaie l’échange à portée radio ne voit jamais le code : il ne peut ni rejoindre la famille ni se faire passer pour l’organisateur. Le code à 6 chiffres de secours est lui aussi protégé — chaque appareil fige sa moitié avant de voir celle de l’autre, si bien que les codes ne peuvent pas être forcés à correspondre —, mais seul l’organisateur le vérifie ; c’est pourquoi le scan est l’option par défaut.",
+          "Lorsque deux appareils se rencontrent, ils effectuent deux accords de clés à la fois : un accord classique, où chacun conserve une moitié privée et échange une moitié publique, et un accord post-quantique, où un appareil scelle un nouveau secret avec la clé publique de l’autre. Tous deux aboutissent au même secret partagé sans que celui-ci ne circule jamais dans les airs, et quiconque aurait enregistré l’échange ne pourrait pas l’ouvrir plus tard, même avec un ordinateur quantique. Le code QR ajoute un second secret qui ne circule pas du tout dans les airs : il ne passe que par l’appareil photo de l’organisateur. La clé familiale est scellée avec les deux : seul l’appareil dont l’écran a été scanné peut l’ouvrir, et seul un appareil qui l’a scanné peut l’envoyer. Un intermédiaire qui relaie l’échange à portée radio ne voit jamais le code : il ne peut ni rejoindre la famille ni se faire passer pour l’organisateur. Le code à 6 chiffres de secours est lui aussi protégé — chaque appareil fige sa moitié avant de voir celle de l’autre, si bien que les codes ne peuvent pas être forcés à correspondre —, mais seul l’organisateur le vérifie ; c’est pourquoi le scan est l’option par défaut.",
       },
       {
         question: "Que voit réellement iCloud ?",
@@ -331,7 +331,7 @@ export const familySharingCopy: Record<Locale, LearnArticleCopy> = {
       {
         question: "Quels appareils peuvent le faire ?",
         answer:
-          "La configuration s’effectue sur iPhone et iPad, car elle repose sur la découverte directe entre appareils. Une fois que vous faites partie d’une famille, les cartes partagées se synchronisent avec votre Mac comme n’importe quelle autre carte Accessbox : seul l’échange de clés initial doit avoir lieu sur un téléphone ou une tablette.",
+          "La configuration s’effectue sur iPhone et iPad, car elle repose sur la découverte directe entre appareils. Une fois que vous faites partie d’une famille, les cartes partagées se synchronisent avec votre Mac comme n’importe quelle autre carte Accessbox : seul l’échange de clés initial doit avoir lieu sur un téléphone ou une tablette. Pour s’associer, chacun a besoin d’Accessbox 1.4 ou ultérieur ; si les appareils ne se trouvent pas, vérifiez que chacun est à jour.",
       },
       {
         question: "Et si quelqu’un s’en va ?",

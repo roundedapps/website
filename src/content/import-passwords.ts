@@ -46,7 +46,7 @@ export const importPasswordsCopy: Record<Locale, ImportPasswordsCopy> = {
     ],
     whatGetsImported: {
       title: "What gets imported",
-      body: "Passwords, passkeys, and verification codes (2FA) all come across. A few less common item types — notes, credit cards, identity documents, and a handful of others — aren't supported by Accessbox yet; those are clearly marked as unsupported in the review screen rather than silently skipped.",
+      body: "Passwords, passkeys, verification codes (2FA), and Wi-Fi networks all come across. Wi-Fi networks arrive as Wi-Fi cards. A few less common item types — notes, credit cards, identity documents, and a handful of others — aren't supported by Accessbox yet; those are clearly marked as unsupported in the review screen rather than silently skipped.",
     },
     privacyCallout: {
       title: "Nothing leaves your device",
@@ -82,7 +82,7 @@ export const importPasswordsCopy: Record<Locale, ImportPasswordsCopy> = {
     ],
     whatGetsImported: {
       title: "Qué se importa",
-      body: "Se importan contraseñas, llaves de acceso y códigos de verificación (2FA). Algunos tipos de elementos menos comunes —notas, tarjetas de crédito, documentos de identidad y algunos más— aún no son compatibles con Accessbox; en la pantalla de revisión aparecen claramente marcados como no compatibles en lugar de omitirse sin avisar.",
+      body: "Se importan contraseñas, llaves de acceso, códigos de verificación (2FA) y redes Wi-Fi, que llegan como tarjetas Wi-Fi. Algunos tipos de elementos menos comunes —notas, tarjetas de crédito, documentos de identidad y algunos más— aún no son compatibles con Accessbox; en la pantalla de revisión aparecen claramente marcados como no compatibles en lugar de omitirse sin avisar.",
     },
     privacyCallout: {
       title: "Nada sale de tu dispositivo",
@@ -118,7 +118,7 @@ export const importPasswordsCopy: Record<Locale, ImportPasswordsCopy> = {
     ],
     whatGetsImported: {
       title: "O que é importado",
-      body: "Senhas, chaves de acesso e códigos de verificação (2FA) são todos importados. Alguns tipos de item menos comuns — notas, cartões de crédito, documentos de identidade e alguns outros — ainda não são compatíveis com o Accessbox; eles aparecem claramente marcados como não compatíveis na tela de revisão, em vez de serem ignorados sem aviso.",
+      body: "Senhas, chaves de acesso, códigos de verificação (2FA) e redes Wi-Fi são todos importados; as redes Wi-Fi chegam como cartões de Wi-Fi. Alguns tipos de item menos comuns — notas, cartões de crédito, documentos de identidade e alguns outros — ainda não são compatíveis com o Accessbox; eles aparecem claramente marcados como não compatíveis na tela de revisão, em vez de serem ignorados sem aviso.",
     },
     privacyCallout: {
       title: "Nada sai do seu dispositivo",
@@ -154,7 +154,7 @@ export const importPasswordsCopy: Record<Locale, ImportPasswordsCopy> = {
     ],
     whatGetsImported: {
       title: "Was importiert wird",
-      body: "Passwörter, Passkeys und Bestätigungscodes (2FA) werden vollständig übernommen. Einige seltenere Objekttypen — Notizen, Kreditkarten, Ausweisdokumente und ein paar weitere — unterstützt Accessbox noch nicht; sie werden im Prüfbildschirm deutlich als nicht unterstützt gekennzeichnet, statt stillschweigend übersprungen zu werden.",
+      body: "Passwörter, Passkeys, Bestätigungscodes (2FA) und WLAN-Netzwerke werden vollständig übernommen; WLAN-Netzwerke kommen als WLAN-Karten an. Einige seltenere Objekttypen — Notizen, Kreditkarten, Ausweisdokumente und ein paar weitere — unterstützt Accessbox noch nicht; sie werden im Prüfbildschirm deutlich als nicht unterstützt gekennzeichnet, statt stillschweigend übersprungen zu werden.",
     },
     privacyCallout: {
       title: "Nichts verlässt Ihr Gerät",
@@ -190,7 +190,7 @@ export const importPasswordsCopy: Record<Locale, ImportPasswordsCopy> = {
     ],
     whatGetsImported: {
       title: "Ce qui est importé",
-      body: "Les mots de passe, clés d’accès et codes de vérification (2FA) sont tous transférés. Quelques types d’éléments moins courants — notes, cartes bancaires, pièces d’identité et quelques autres — ne sont pas encore pris en charge par Accessbox ; ils sont clairement signalés comme non pris en charge dans l’écran de vérification au lieu d’être ignorés sans prévenir.",
+      body: "Les mots de passe, clés d’accès, codes de vérification (2FA) et réseaux Wi-Fi sont tous transférés ; les réseaux Wi-Fi arrivent sous forme de cartes Wi-Fi. Quelques types d’éléments moins courants — notes, cartes bancaires, pièces d’identité et quelques autres — ne sont pas encore pris en charge par Accessbox ; ils sont clairement signalés comme non pris en charge dans l’écran de vérification au lieu d’être ignorés sans prévenir.",
     },
     privacyCallout: {
       title: "Rien ne quitte votre appareil",

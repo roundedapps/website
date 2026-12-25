@@ -123,17 +123,17 @@ const highlights = [
   {
     icon: KeyRound,
     title: "Memorable passwords",
-    description: "Strong passwords that are easier to read, type, and recall — with hints for regeneration.",
+    description: "Strong passwords that are easier to read, type, and recall — at a strength that fits how you’ll enter them.",
   },
   {
     icon: Users,
     title: "Family Sharing ceremony",
-    description: "Share chosen cards with trusted people, set up in person over an encrypted local connection.",
+    description: "Share chosen cards with trusted people, set up in person with post‑quantum pairing.",
   },
   {
     icon: Wallet,
     title: "Every credential type",
-    description: "Websites, email, Wi‑Fi, passkeys, two‑factor codes, and more — organized in one vault.",
+    description: "Websites, email, Wi‑Fi, passkeys, two‑factor codes, and more — organized in one vault. Share Wi‑Fi with guests by QR code.",
   },
   {
     icon: ShieldCheck,
@@ -256,6 +256,7 @@ function PlatformsSection() {
           <TechnicalDetails>
             <p>100% native Apple frameworks.</p>
             <p>AutoFill via the system Credential Provider extension on iOS, iPadOS, and macOS.</p>
+            <p>Requires iOS 26, iPadOS 26, or macOS 26.</p>
           </TechnicalDetails>
         </motion.div>
 
@@ -423,6 +424,10 @@ function PasswordGenSection() {
             Accessbox can create strong passwords that are easier to read, type, and remember — especially when AutoFill isn&apos;t available.
           </p>
 
+          <p className="mt-6 text-xl text-muted-foreground leading-relaxed">
+            When you add a card, Accessbox asks how you&apos;ll enter the password: Maximum for AutoFill or copy and paste, Strong for typing on a keyboard, Standard for a TV remote. Set a default in Settings, or have it ask every time. Your existing passwords never change.
+          </p>
+
           <div className="mt-8 flex items-center gap-2 text-foreground">
             <Sparkles className="h-5 w-5" strokeWidth={1.5} />
             <span className="text-sm font-semibold uppercase tracking-widest">
@@ -443,6 +448,7 @@ function PasswordGenSection() {
 
           <TechnicalDetails>
             <p>Passphrases generated from curated word lists.</p>
+            <p>Three strength levels with a guaranteed minimum: Standard (45 bits), Strong (64 bits), and Maximum (80 bits, the default).</p>
             <p>Tunable rules: min length, uppercase, lowercase, numbers, symbols, no repeating or sequential characters.</p>
             <p>Hint-based regeneration: a secure hint is stored alongside each password for deterministic re-generation.</p>
             <p>Optional on-device phrase naturalization via Apple&apos;s Foundation Models (Apple Intelligence, iOS 26 / macOS 26). Falls back to the local word lists when unavailable — phrases are never sent off device.</p>
@@ -489,10 +495,12 @@ function FamilySharingSection() {
 
           <p className="mt-6 text-xl text-muted-foreground leading-relaxed">
             And it begins with one deliberate step: setup happens in person. Your
-            devices have to be together in the same room, where they exchange a
-            secret key over an encrypted local connection — never the internet — and
-            you approve each person by hand. You can only share with people you
-            can actually meet face to face.
+            devices have to be together in the same room, where you scan a code on
+            each new member&apos;s screen to let them in, and the devices exchange a
+            secret key over an encrypted local connection — never the internet.
+            That pairing is post&#8209;quantum, so a recording of it stays sealed
+            even against future quantum computers. You can only share with people
+            you can actually meet face to face.
           </p>
 
           <p className="mt-6 text-lg text-muted-foreground/70">
@@ -516,7 +524,7 @@ function FamilySharingSection() {
             {
               icon: Radio,
               title: "Set up face to face",
-              desc: "A one-time, in-person handshake on iPhone — devices connect nearby and you approve each member. After that, shared cards sync to everyone’s devices automatically.",
+              desc: "A one-time, in-person handshake on iPhone or iPad — scan a code to approve each member. After that, shared cards sync to everyone’s devices automatically.",
             },
           ].map((item, i) => (
             <motion.div
@@ -546,7 +554,8 @@ function FamilySharingSection() {
           className="text-left max-w-lg mx-auto"
         >
           <TechnicalDetails>
-            <p>The initial key exchange uses P-256 ECDH + HKDF over an encrypted peer-to-peer channel established via the Nearby framework. The shared key is derived locally and never transmitted over the internet. It&apos;s the same key format used for encrypted vault backups.</p>
+            <p>Post-quantum pairing: the initial key exchange combines P-256 ECDH with ML-KEM-768, plus the secret in the scanned QR code, through HKDF over an encrypted peer-to-peer channel established via the Nearby framework. The shared key is derived locally and never transmitted over the internet. It&apos;s the same key format used for encrypted vault backups.</p>
+            <p>Every device needs Accessbox 1.4 or later to pair.</p>
             <p>Each member is explicitly approved by the organizer during setup before any key is sent.</p>
             <p>Shared cards are packaged as an AES-GCM encrypted blob; iCloud is only the delivery channel between members.</p>
             <p>Per card, choose whether any member can edit it or only its creator.</p>
@@ -601,7 +610,7 @@ function SecuritySection() {
             {
               icon: Eye,
               title: "Auto-lock",
-              desc: "Your vault locks the moment you leave the app. A blur overlay protects content in the app switcher.",
+              desc: "On iPhone and iPad, your vault locks the moment you leave the app, and a blur overlay protects it in the app switcher. On Mac, it locks when your Mac locks or sleeps, and revealed passwords hide when you switch apps.",
             },
             {
               icon: VideoOff,
@@ -636,6 +645,7 @@ function SecuritySection() {
         >
           <TechnicalDetails>
             <p>Passwords stored in Apple Keychain. Sensitive fields encrypted on-device with AES-256-GCM.</p>
+            <p>AutoFill asks first, naming both sites, before filling a card that was saved for a different website.</p>
             <p>Encryption key stored in iCloud Keychain — syncs securely across devices without ever leaving Apple&apos;s ecosystem.</p>
             <p>Backups are encrypted with a generated 256-bit key (AES-GCM) — no human-chosen password to forget or get wrong.</p>
             <p>Built on the same security technologies used by Apple system apps: CryptoKit and Keychain Services.</p>
@@ -755,7 +765,7 @@ function CardOrgSection() {
   const cardTypes = [
     "Website",
     "Email",
-    "Wireless",
+    "Wi‑Fi",
     "VPN",
     "Server",
     "Database",
@@ -780,6 +790,10 @@ function CardOrgSection() {
 
           <p className="mt-8 text-xl text-muted-foreground leading-relaxed">
             Save different kinds of accounts with fields that actually fit — websites, email, Wi&#8209;Fi, servers, databases, software licenses, and more. No more stuffing everything into a generic &ldquo;login&rdquo; entry.
+          </p>
+
+          <p className="mt-6 text-lg text-muted-foreground/70">
+            Share Wi&#8209;Fi without spelling out the password: open a Wi&#8209;Fi card and show its QR code. Guests scan it with their iPhone or Android camera to join, and the code hides after 30 seconds.
           </p>
         </motion.div>
 
@@ -893,7 +907,7 @@ function PlatformsMergedSection() {
             </p>
             <TechnicalDetails>
               <p>Wallet-inspired card stack built with SwiftUI gesture composition and matched geometry effects.</p>
-              <p>Nearby Share uses ECDH key exchange over MultipeerConnectivity for peer-to-peer encrypted transfer.</p>
+              <p>Nearby Share uses post-quantum pairing (P-256 ECDH combined with ML-KEM-768) over MultipeerConnectivity for peer-to-peer encrypted transfer.</p>
             </TechnicalDetails>
           </motion.div>
         </div>
@@ -910,7 +924,7 @@ function PlatformsMergedSection() {
               Mac
             </h3>
             <p className="mt-6 text-xl text-muted-foreground leading-relaxed">
-              Not a stretched-out iPhone app. Accessbox gives your synced vault a proper home on Mac — familiar layout, keyboard shortcuts, and AutoFill for passwords, passkeys, and verification codes. Add something on iPhone, open it on Mac.
+              Not a stretched-out iPhone app. Accessbox gives your synced vault a proper home on Mac — familiar layout, keyboard shortcuts, and AutoFill for passwords, passkeys, and verification codes. It locks when your Mac locks or sleeps, not every time you switch apps, and an edit in progress survives a lock. Add something on iPhone, open it on Mac.
             </p>
           </motion.div>
 
@@ -1037,7 +1051,7 @@ function LocalizationSection() {
           transition={{ duration: 0.7, ease }}
           className="text-xl text-muted-foreground leading-relaxed"
         >
-          The entire app is localized in English, Spanish, and Portuguese — every screen, every label, every message.
+          The entire app is localized in English, Spanish, Portuguese, French, and German — every screen, every label, every message.
         </motion.p>
       </div>
     </section>

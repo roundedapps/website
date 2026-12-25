@@ -33,7 +33,8 @@ export const passwordBitsPath = "/accessbox/learn/password-bits";
 // Linked from the green "Strength: Strong · 66 bits · Learn more" banner, which only
 // appears for passwords Accessbox generated at 45 bits or more. Tiers and the floor
 // mirror PasswordStrengthTier in the app (Standard 45 / Strong 64 / Maximum 80).
-// No crack times here, by design: Standard is the default, and a time table would put
+// No crack times here, by design: Standard is a common pick (and was the default before
+// 1.4), and a time table would put
 // most users' fresh green password at minutes against a carelessly stored database.
 //
 // Large numbers use each language's own scale: "billón", "Billion" and "billion" are
@@ -82,7 +83,7 @@ export const passwordBitsCopy: Record<Locale, PasswordBitsCopy> = {
           ["Maximum", "80 bits", "about a trillion trillion"],
         ],
       },
-      note: "Standard is the least Accessbox will create. You can choose a higher level in Settings, or when you generate a password for a card.",
+      note: "Standard is the least Accessbox will create. When you add a card, Accessbox asks how you’ll enter the password: Maximum for AutoFill or copy and paste, Strong for typing on a keyboard, Standard for a TV remote. You can set a Default Strength in Settings, or change the level when you generate a password for a card.",
     },
     sections: [
       {
@@ -153,7 +154,7 @@ export const passwordBitsCopy: Record<Locale, PasswordBitsCopy> = {
           ["Máxima", "80 bits", "alrededor de un billón de billones"],
         ],
       },
-      note: "Estándar es el mínimo que Accessbox va a crear. Puedes elegir un nivel más alto en Ajustes, o al generar una contraseña para una tarjeta.",
+      note: "Estándar es el mínimo que Accessbox va a crear. Al añadir una tarjeta, Accessbox te pregunta cómo vas a introducir la contraseña: Máxima para Autorrelleno o copiar y pegar, Fuerte para escribirla en un teclado, Estándar para el control remoto de un televisor. Puedes fijar la Seguridad predeterminada en Ajustes, o cambiar el nivel al generar una contraseña para una tarjeta.",
     },
     sections: [
       {
@@ -224,7 +225,7 @@ export const passwordBitsCopy: Record<Locale, PasswordBitsCopy> = {
           ["Máxima", "80 bits", "cerca de um trilhão de trilhões"],
         ],
       },
-      note: "Padrão é o mínimo que o Accessbox cria. Você pode escolher um nível mais alto nos Ajustes ou ao gerar uma senha para um cartão.",
+      note: "Padrão é o mínimo que o Accessbox cria. Ao adicionar um cartão, o Accessbox pergunta como você vai digitar a senha: Máxima para Preenchimento Automático ou copiar e colar, Forte para digitar em um teclado, Padrão para o controle remoto de uma TV. Você pode definir a Segurança padrão nos Ajustes ou mudar o nível ao gerar uma senha para um cartão.",
     },
     sections: [
       {
@@ -295,7 +296,7 @@ export const passwordBitsCopy: Record<Locale, PasswordBitsCopy> = {
           ["Maximal", "80 Bit", "etwa eine Billion Billionen"],
         ],
       },
-      note: "Standard ist das Minimum, das Accessbox erzeugt. Eine höhere Stufe können Sie in den Einstellungen wählen oder beim Generieren eines Passworts für eine Karte.",
+      note: "Standard ist das Minimum, das Accessbox erzeugt. Beim Hinzufügen einer Karte fragt Accessbox, wie Sie das Passwort eingeben werden: Maximal für automatisches Ausfüllen oder Kopieren und Einsetzen, Stark für die Eingabe per Tastatur, Standard für eine TV-Fernbedienung. Die Standardstärke legen Sie in den Einstellungen fest, oder Sie ändern die Stufe beim Generieren eines Passworts für eine Karte.",
     },
     sections: [
       {
@@ -366,7 +367,7 @@ export const passwordBitsCopy: Record<Locale, PasswordBitsCopy> = {
           ["Maximale", "80 bits", "environ mille milliards de mille milliards"],
         ],
       },
-      note: "Standard est le minimum qu’Accessbox crée. Vous pouvez choisir un niveau plus élevé dans Réglages, ou lorsque vous générez un mot de passe pour une carte.",
+      note: "Standard est le minimum qu’Accessbox crée. Quand vous ajoutez une carte, Accessbox vous demande comment vous saisirez le mot de passe : Maximale pour le remplissage automatique ou le copier-coller, Robuste pour la saisie au clavier, Standard pour une télécommande de téléviseur. Vous pouvez définir la Robustesse par défaut dans Réglages, ou changer le niveau quand vous générez un mot de passe pour une carte.",
     },
     sections: [
       {
